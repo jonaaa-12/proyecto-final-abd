@@ -1,0 +1,16 @@
+# Respaldos y archivos pesados
+*.vhdx
+*.bak
+*.bak2
+*.bak3
+docker-compose.yml.bak*
+# Datos generados en tiempo de ejecucion (los recrea el extractor)
+intercambio/*.csv
+intercambio/*.log
+intercambio/*.bad
+# Logs de pruebas
+*.log
+# Python
+__pycache__/
+*.pyc
+.venv/

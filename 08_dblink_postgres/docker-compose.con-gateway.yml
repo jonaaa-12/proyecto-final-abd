@@ -1,0 +1,66 @@
+services:
+  oracle-oltp:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: Oracle123
+    ports: ["1523:1521"]
+    volumes: ["oltp_data:/opt/oracle/oradata"]
+
+  oracle-dwh:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: Oracle123
+    ports: ["1522:1521"]
+    volumes: ["dwh_data:/opt/oracle/oradata", "./intercambio:/intercambio"]
+
+  citus-coordinator:
+    image: citusdata/citus:12.1
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports: ["5432:5432"]
+
+  citus-worker1:
+    image: citusdata/citus:12.1
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+
+  citus-worker2:
+    image: citusdata/citus:12.1
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: ["mongo_data:/data/db"]
+
+  extractor:
+    build: ./07_extractor
+    depends_on: [citus-coordinator, mongo]
+    environment:
+      PG_HOST: citus-coordinator
+      MONGO_URI: mongodb://mongo:27017
+      INTERVALO_SEG: "120"
+    volumes: ["./intercambio:/intercambio"]
+    restart: unless-stopped
+
+  # Oracle Database Gateway for ODBC (DG4ODBC, incluido gratis en Oracle XE 18c) + driver psqlODBC.
+  # Permite el DB Link real Oracle DWH -> Postgres/Citus. Imagen de Franck Pachot (github.com/FranckPachot/yora).
+  gateway-pg:
+    image: pachot/yora-gateway:latest
+    hostname: gateway-pg
+    depends_on: [citus-coordinator]
+    environment:
+      PGHOST: citus-coordinator
+      PGPORT: "5432"
+      PGDATABASE: oltp_cine_taquilla
+      PGAPPNAME: gateway-dwh
+    restart: unless-stopped
+
+volumes:
+  oltp_data:
+  dwh_data:
+  mongo_data: 

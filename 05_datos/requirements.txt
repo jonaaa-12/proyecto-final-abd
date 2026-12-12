@@ -1,0 +1,4 @@
+faker
+oracledb
+psycopg2-binary
+pymongo
