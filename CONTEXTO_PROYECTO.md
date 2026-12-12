@@ -2,7 +2,7 @@
 
 **Curso:** Administración de Bases de Datos, UNAH (III periodo 2026)
 **Docente:** Ing. Erick Vladimir Reyes Marín
-**Estudiante:** Jonathan Gabriel Ordoñez Cruz (20221004323)
+**Estudiantes:** Jonathan Gabriel Ordoñez Cruz (20221004323) Y Mario David Sandrez Viera (20211021223)
 
 Este documento explica qué hace el proyecto, cómo está armado, cómo se levanta, cómo se prueba y qué decisiones se tomaron. Sirve para la defensa y para retomar el trabajo en otra sesión.
 
