@@ -3,6 +3,9 @@
 
 > Documentación completa del proyecto (arquitectura, decisiones, pruebas): **CONTEXTO_PROYECTO.md**
 ## Levantar
+**Instalacion automatica desde cero:** `powershell -ExecutionPolicy Bypass -File .\11_instalacion\instalar_todo.ps1` (requiere Docker Desktop y ~25 GB libres).
+
+Pasos manuales:
 1. `docker compose up -d --build` (Oracle OLTP:1523, Oracle DWH:1522, Citus:5432, Mongo:27017, extractor, gateway-pg y gateway-mongo para los DB Links, mongo-fdw como puente a Mongo)
 2. Una sola vez: `02_oltp_citus/00_preparar_nodos.ps1`.
 3. Datos: `cd 05_datos; pip install -r requirements.txt; python generador.py` (`--limpiar` para recargar).

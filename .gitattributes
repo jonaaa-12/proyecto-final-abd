@@ -1,0 +1,5 @@
+# Finales de linea LF para los scripts que se ejecutan dentro de los contenedores (sqlplus, psql, mongosh, python).
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.pbix binary
+*.png binary

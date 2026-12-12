@@ -82,6 +82,19 @@ services:
       PGAPPNAME: gateway-dwh-mongo
     restart: unless-stopped
 
+  # Solo para la instalacion: carga los datos de prueba en las 3 bases (docker compose run --rm generador).
+  generador:
+    image: python:3.12-slim
+    profiles: ["setup"]
+    working_dir: /app
+    volumes: ["./05_datos:/app"]
+    environment:
+      ORA_DSN: oracle-oltp:1521/FREEPDB1
+      PG_HOST: citus-coordinator
+      MONGO_URI: mongodb://mongo:27017
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    command: ["sh", "-c", "pip install -q -r requirements.txt && python generador.py"]
+
 volumes:
   oltp_data:
   dwh_data:
