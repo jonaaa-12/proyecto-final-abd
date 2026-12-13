@@ -20,7 +20,7 @@ DO $$ BEGIN
   RAISE NOTICE '[FALLA] permitio segunda membresia activa';
 EXCEPTION WHEN others THEN RAISE NOTICE '[OK]    segunda membresia activa rechazada: %', SQLERRM; END $$;
 SELECT CASE WHEN count(*) = 1 THEN '[OK]    sp_cliente_consultar encuentra al cliente con nivel Oro' ELSE '[FALLA] sp_cliente_consultar' END
-  FROM sp_cliente_consultar(1, 'QA Cliente Ingeniero') WHERE nivel = 'Oro';
+  FROM sp_cliente_consultar(1, :'email') WHERE nivel = 'Oro';
 
 \echo ===== FORMULARIO 5: Punto de venta - taquilla =====
 SELECT sp_venta_boletos(1, :cli, :fun, 'Web', 'Tarjeta',
